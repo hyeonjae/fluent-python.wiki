@@ -192,7 +192,7 @@ list, str, bytearray과 같은 빌트인 타입은 다르다. CPython은 len()�
 
 
 ## Emulating numeric types
-ector(2, 4) + Vector(2, 1)의 결과는 Vector(4, 5)여야 한다.
+Vector(2, 4) + Vector(2, 1)의 결과는 Vector(4, 5)여야 한다.
 ```python
 >>> v1 = Vector(2, 4)
 >>> v2 = Vector(2, 1)

@@ -37,7 +37,7 @@ class FrenchDeck:
 ```
 
 ### (1)
-Python 2.6부터 **napedtyple**를 사용할 수 있는데, 별도의 메서드 호출 없이 특정 필드에 접근할 수 있는 객체를 만들 수 있게 한다.
+Python 2.6부터 **namedtyple**를 사용할 수 있는데, 별도의 메서드 호출 없이 특정 필드에 접근할 수 있는 객체를 만들 수 있게 한다.
 다음과 같이 사용할 수 있다.
 ```python
 >>> beer_card = Card('7', 'diamonds')

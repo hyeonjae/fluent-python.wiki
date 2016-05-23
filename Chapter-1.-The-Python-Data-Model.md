@@ -12,7 +12,7 @@ OOP에 익숙한 사람들은 Collection.len() 이 아닌 len(Collection)이 어
  - string representation and formatting
  - managed contexts (i.e. **with** blocks)
 
-> 특별한 메서드를 매직 메서드라고 부르기도 한다. 하지만 \_\_getitem\_\_ 같은 메서드는 "under-under-getitem"이라고 부르면 특별한 의미를 갖는 \_\_x와 혼동될 수 있어서 "under-under-getitem-under-under"라고 불러야 하는데, 너무 길다. 그래서 "dunder-getitem"이라고 부르겠다. 이런 메서드들은 _dunder method_라고 부르자.
+> 이런 특별한 메서드(스페셜 메서드)를 매직 메서드라고 부르기도 한다. 하지만 \_\_getitem\_\_ 같은 메서드는 "under-under-getitem"이라고 부르면 특별한 의미를 갖는 \_\_x와 혼동될 수 있어서 "under-under-getitem-under-under"라고 불러야 하는데, 너무 길다. 그래서 "dunder-getitem"이라고 부르겠다. 이런 메서드들은 _dunder method_라고 부르자.
 
 ## A Pythonic Card Deck
 

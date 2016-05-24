@@ -239,3 +239,37 @@ class Vector:
   def __mul__(self, scalar):
     return Vector(self.x * scalar, self.y * scalar)
 ```
+
+## String representation
+http://stackoverflow.com/questions/1436703/difference-between-str-and-repr-in-python
+
+## Arithmetic operators
+\_\_add\_\_와 \_\_mul\_\_의 사용법을 보여주기위해 '+'와 '*' 연산자를 구현하였다. 두 경우 모두 새 객체를 생성해서 반환한다. 피연산자를 수정하지 않았다. 중위 연산자는 보통 피연산자가 수정되지 않고, 결과로 새 객체가 반환되는 것을 기대한다. 
+
+
+## Boolean value of a custom type
+and, or, not 등의 피연산자나 if문, while문에 bool 타입 이외의 객체도 올 수 있다. x가 참인지 거짓인지 결정할 때, 파이썬은 항상 참 또는 거짓을 반환하는 bool(x) 함수를 사용한다.
+기본적으로 사용자가 정의한 클래스의 인스턴스는 \_\_bool\_\_이나 \_\_len\_\_가 구현되어있지 않더라도 참으로 간주한다. bool(x)는 x.\_\_bool\_\_()를 호출하고 그 결과값을 사용한다. 만약 \_\_bool\_\_이 구현되더 있지 않다면, 파이썬은 x.\_\_len\_\_()을 호출한다. 그리고 만약 0을 반환하면, 거짓으로 간주한다. 그 외의 경우는 참으로 간주한다.
+
+이번 장에서 \_\_bool\_\_ 구현은 매우 쉽다. 벡터의 크기가 0이면 거짓을 반환하고, 그 외의 경우는 모두 참을 반환한다. 벡터의 크기값을 bool(abs(self))를 이용해서 boolean으로 변환한다. \_\_bool\_\_는 항상 boolean을 반환해야 한다.
+
+> Vector.\_\_bool\_\_를 더 간단하게 구현하는 방법은 다음과 같다.
+```python
+def __bool__(self):
+  return bool(self.x or self.y)
+```
+가독성은 더 떨어지지만, abs와 \_\_abs\_\_ 호출과 제곱 연산, 제곱근 연산을 안해도 된다. or는 두 피연산자 중 하나를 반환하고, \_\_bool\_\_는 반드시 boolean을 반환해야하기 때문에, 명시적으로 bool을 호출해야 한다. 
+
+## Overview of special methods
+
+파이썬 레퍼런스인 [Data Model](https://docs.python.org/3/reference/datamodel.html)에 83개의 스페셜 메서드와 47개의 연산자 구현이 설명되어 있다. 다음 표에서 스페셜 메서드와 연산자를 정리하였다.
+
+[생략]
+
+## Why len is not a method
+이 질문에 대해 코어 개발자인 Raymond Hettinger는 "실용성이 순수성 보다 우선한다"는 파이썬의 철학을 인용하여 답하였다. 앞서 len(x)가 빌트인 타입에선 얼마나 빠르게 작동하는지 설명하였다. CPython 구현체에선 빌트인 객체는 메서드를 호출하지 않고 C 구조체에서 길이에 해당하는 필드 값을 읽어 반환한다. 컬렉션에서 아이템의 개수를 얻는 것은 대부분 공통적인 연산이고, 효율적으로 작동해야 한다.. str, list, memoryview 등과 같은 타입의 기본 연산이다.
+
+반면에 len는 메서드를 호출하지 않는데, 이유는 abs처럼 파이썬 데이터 모델의 일부분으로 취급되기 때문이다. 스페셜 메서드인 \_\_len\_\_ 덕분에 커스텀 오브젝트도 len 이 동작하도록 만들어야 한다. 이것은 효율성과 언어의 일관성 사이의 절충안 이다. 파이썬의 철학인 "특별함은 룰을 깨야할 정도로 특별하지 않다." 역시 같은 맥락이다.
+
+
+

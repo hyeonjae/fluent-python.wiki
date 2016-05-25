@@ -1,5 +1,27 @@
-## Overview of built-in sequences
+파이썬 창시자 Guido는 파이썬을 만들기 전에는 ABC 언어의 컨트리뷰터였다. ABC 언어는 지금의 파이썬 철학인 시퀀스에 대한 제네릭 연산, 빌트인 튜플, 매핑 타입, 인덴트 구조, 변수 선언 없는 강타입에 영향을 주었다. 파이썬이 사용자 친화적인 이유는 우연이 아니다. 파이썬은 ABC의 시퀀스에 대한 동일한 핸들링을 계승하였다.  
+string, list, byte sequence, array, XML 엘리먼트, 데이터베이스의 결과값은 이터레이션이나 슬라이싱, 정렬, concatenation 등 다양한 공통 연산을 공유한다.  
+파이썬에서 이용가능한 시퀀스를 이해하는 것은 바퀴를 재발명하는 것을 방지하고, 보편적인 인터페이스를 개발할때 이미 있거나 앞으로 생길 시퀀스 타입에 레버리지 효과를 줄 수 있는 API를 만들 수 있도록 한다.  
+이번 장에서는 list부터 시작해서 str이나 파이썬3에서 새로 생긴 byte array까지 모든 시퀀스에 대해 다룬다. list나 tuple, array, queue 등은 이번 장에서 별도의 주제로 다루고, 유니코드 문자열과 byte 시퀀스는 4장에서 다룬다. 10장에선 자신만의 시퀀스 타입을 만들어 본다.
 
+
+## Overview of built-in sequences
+표준 라이브러리는 C언어로 구현된 다양한 시퀀스 타입을 제공한다.
+컨테이너 시퀀스
+ - list, tuple, collections.deque는 다른 타입의 아이템을 담을 수 있다.
+
+플랫 시퀀스
+ - str, bytes, bytearray, memoryview, array.array는 한가지 타입의 아이템을 담을 수 있다.
+
+컨테이너 시퀀스는 각 객체의 레퍼런스를 담고, 각 객체는 어떤 타입이든 허용한다. 반면 플랫 시퀀스는 하나의 객체 타입을 담을 메모리 공간에 물리적으로 해당 값을 직접 보관한다. 따라서 플랫 시퀀스는 더 메모리 절약적이다. 하지만, 캐릭터나 byte, number과 같은 원시 타입 값만 저장할 수 있다.
+
+다른 관점에서 시퀀스 타입을 나눈다면, 불변성으로 나누어볼 수 있다.
+변경가능 시퀀스
+ - list, bytearray, array.array, collections.deque, memoryview
+
+변경불가능 시퀀스
+ - tuple, str, bytes
+
+￼￼
 ## List comprehensions and generator expressions
 
 ## List comprehensions and readability

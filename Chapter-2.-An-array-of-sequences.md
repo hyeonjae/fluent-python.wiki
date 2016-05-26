@@ -5,7 +5,7 @@ string, list, byte sequence, array, XML 엘리먼트, 데이터베이스의 결�
 
 
 ## Overview of built-in sequences
-표준 라이브러리는 C언어로 구현된 다양한 시퀀스 타입을 제공한다.
+표준 라이브러리는 C언어로 구현된 다양한 시퀀스 타입을 제공한다.  
 컨테이너 시퀀스
  - list, tuple, collections.deque는 다른 타입의 아이템을 담을 수 있다.
 
@@ -14,7 +14,7 @@ string, list, byte sequence, array, XML 엘리먼트, 데이터베이스의 결�
 
 컨테이너 시퀀스는 각 객체의 레퍼런스를 담고, 각 객체는 어떤 타입이든 허용한다. 반면 플랫 시퀀스는 하나의 객체 타입을 담을 메모리 공간에 물리적으로 해당 값을 직접 보관한다. 따라서 플랫 시퀀스는 더 메모리 절약적이다. 하지만, 캐릭터나 byte, number과 같은 원시 타입 값만 저장할 수 있다.
 
-다른 관점에서 시퀀스 타입을 나눈다면, 불변성으로 나누어볼 수 있다.
+다른 관점에서 시퀀스 타입을 나눈다면, 불변성으로 나누어볼 수 있다.  
 변경 가능 시퀀스
  - list, bytearray, array.array, collections.deque, memoryview
 

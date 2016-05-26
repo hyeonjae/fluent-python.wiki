@@ -48,20 +48,111 @@ list 내장이 얼마나 가독성이 좋은지 다음 예제를 살펴보자.
 [36, 162, 163, 165, 8364, 164]
 ```
 위 코드는 파이썬을 조금 공부한 사람이면 누구나 알 수 있다. 하지만 listcomps에 대해 배운뒤라면 아래 코드가 더 의도가 명확한 코드라는 것을 알 수 있다.
+  
+for 루프는 많은 일을 하는대 사용된다. 순회하거나 아이템을 선택할 수 있고, 집계도 할 수 있다. 그 외에도 많은 작업을 할 수 있다. 반면 listcomps는 오직 새 리스트를 만들때만 사용한다.  
+물론 리스트 내장을 다르게 사용할 수도 있다. 그래도 리스트를 만드는 용도 이외에는 사용하지 않는 것이 좋다. 그리고 리스트 내장을 두 줄 이상 사용하지 말자. 정답은 없다.
 
+> 파이썬에선 `[ ]`, `{ }`, `( )` 안의 개행은 무시된다. 따라서 여러줄의 리스트, listcomps, genexps, 사전 객체를 만들 때 `\`를 쓰지 않아도 된다.
 
 
 ## Listcomps no longer leak their variables
+Python 2.x에는 리스트 내장과 관련해서 스코프에 문제가 있었다. 다음 코드를 살펴보자.
+```python
+>>> x = 'my precious'
+>>> dummy = [x for x in 'ABC']
+>>> x
+'C'
+```
+x의 값이 오염되었다. 이런 문제는 Python 3버전에선 발생하지 않는다.
+리스트 내장, 제너레이터 표현식, set, 사전 내장에선 마치 함수 스코프처럼 지역 스코프를 갖는다. 스코프 안에서도 밖의 변수를 참조할 수 있다. 
+
+
+```python
+>>> x = 'ABC'
+>>> dummy = [ord(x) for x in x]
+>>> x    # x값은 보존되었다.
+'ABC'
+>>> dummy
+[65, 66, 67]
+```
 
 ## Listcomps versus map and filter
+listcomps만으로도 map, filter과 lambda 조합으로 할 수 있는 일을 모두 할 수 있다.
+```python
+>>> symbols = '$¢£¥€¤'
+>>> beyond_ascii = [ord(s) for s in symbols if ord(s) > 127]
+>>> beyond_ascii
+[162, 163, 165, 8364, 164]
+>>> beyond_ascii = list(filter(lambda c: c > 127, map(ord, symbols))) >>> beyond_ascii
+[162, 163, 165, 8364, 164]
+```
 
 ## Cartesian products
+listcomps는 두 개 이상의 iterable의 카르테시안 곱에서 리스트를 생성한다. 결과 리스트의 길이는 입력한 iterable들의 길이의 곱과 같다.  
+다음 예제는 두 가지의 색상과 세 가지의 사이즈가 가능한 티셔츠의 리스트를 만들어내는 코드이다.
+```python
+>>> colors = ['black', 'white']
+>>> sizes = ['S', 'M', 'L']
+>>> tshirts = [(color, size) for color in colors for size in sizes]
+>>> tshirts
+[('black', 'S'), ('black', 'M'), ('black', 'L'), ('white', 'S'),
+ ('white', 'M'), ('white', 'L')]
+>>> for color in colors:
+...     for size in sizes:
+...         print((color, size))
+...
+('black', 'S')
+('black', 'M')
+('black', 'L')
+('white', 'S')
+('white', 'M')
+('white', 'L')
+>>> tshirts = [(color, size) for size in sizes
+...                          for color in colors]
+>>> tshirts
+[('black', 'S'), ('white', 'S'), ('black', 'M'), ('white', 'M'),
+ ('black', 'L'), ('white', 'L')]
+```
+이전 예제에서 13 suit와 4 rank로 52장의 카드 리스트를 만드는 코드를 사용했었다.
+```python
+self._cards = [Card(rank, suit) for suit in self.suits 
+                                for rank in self.ranks]
+```
+리스트 이외의 시퀀스 타입을 사용하려면 genexp를 사용해야 한다.
 
 ## Generator expressions
+튜플이나 어레이와 같은 다른 시퀀스 타입을 초기화하려면 listcomp로도 할 수 있지만, genexp를 이용하면 메모리를 절약할 수 있다. 전체 리스트를 만들지 않고 iterator 프로토콜을 이용하여 원소를 하나씩 넘겨주기 때문이다.  
+genexp도 listcomp와 문법은 같다. 차이점은 각괄호 대신 둥근괄호를 이용한다는 점이다.
+```python
+>>> symbols = '$¢£¥€¤'
+>>> tuple(ord(symbol) for symbol in symbols)
+(36, 162, 163, 165, 8364, 164)
+>>> import array
+>>> array.array('I', (ord(symbol) for symbol in symbols))
+array('I', [36, 162, 163, 165, 8364, 164])
+```
+다음 예제는 앞선 티셔츠 예제를 genexp를 이용하여 구현한 코드이다. 이전 예제와 달리 메모리를 매번 추가로 사용하지 않는다.
+```python
+>>> colors = ['black', 'white']
+>>> sizes = ['S', 'M', 'L']
+>>> for tshirt in ('%s %s' % (c, s) for c in colors for s in sizes):
+...     print(tshirt)
+...
+black S
+black M
+black L
+white S
+white M
+white L
+```
+제너레이터 표현식은 원소를 매번 생성하는 것이 아닌 넘겨주는 방식을 사용하기 때문에, 루프 안에서 사용해도 매번 생성하지 않는다.
+이제 튜플을 알아볼 차례이다.
 
 ## Tuples are not just immutable lists
+튜플을 보통 "변경 불가능한 리스트"로 소개한다. 변경 불가능 리스트로 사용할 수도 있지만, 필드에 이름이 없는 레코드로도 사용할 수 있다.
 
 ## Tuples as records
+
 
 ## Tuple unpacking
 

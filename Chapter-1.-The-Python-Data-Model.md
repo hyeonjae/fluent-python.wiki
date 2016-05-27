@@ -1,7 +1,7 @@
 OOP에 익숙한 사람들은 Collection.len() 이 아닌 len(Collection)이 어색할 수 있다.
 
 특별한 문법에 의해 호출되는 메서드가 있다. 이런 메서드는 이름이 항상 언더바 두개로 시작해서 언더바 두개로 끝난다.(i.e. **\_\_getitem\_\_**)
-예를들면 obj[key]는 **\_\_getitem\_\_**이라는 메서드를 호출하는걸로 구현된다. my_collection[key]를 평가할때, 인터프리터는 my_collection.\_\_getitem\_\_(key)를 호출한다.
+예를들면 obj[key]는 **\_\_getitem\_\_**이라는 메서드를 호출하는걸로 구현된다. my\_collection[key]를 평가할때, 인터프리터는 my\_collection.\_\_getitem\_\_(key)를 호출한다.
 
  - iteration
  - collections
@@ -178,7 +178,7 @@ FrenchDeck는 object를 암시적으로 상속받았기 때문에, 함수들은 
 
 
 ## How special methods are used
-스페셜 메서드는 파이썬 인터프리터에 의해서 호출된다. len(my_object)는 파이썬 인터프리터에 의해 \_\_len\_\_()가 호출된다.  
+스페셜 메서드는 파이썬 인터프리터에 의해서 호출된다. len(my\_object)는 파이썬 인터프리터에 의해 \_\_len\_\_()가 호출된다.  
   
 list, str, bytearray과 같은 빌트인 타입은 다르다. CPython은 len()의 경우 \_\_len\_\_()를 호출하지 않고, size에 해당하는 값을 바로 리턴하도록 구현되었다. 메서드를 호출하는 것보단, 값을 바로 리턴하는 것이 속도가 빠르다.  
   

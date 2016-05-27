@@ -152,9 +152,31 @@ white L
 튜플을 보통 "변경 불가능한 리스트"로 소개한다. 변경 불가능 리스트로 사용할 수도 있지만, 필드에 이름이 없는 레코드로도 사용할 수 있다.
 
 ## Tuples as records
-
+튜플을 단순히 변경 불가능한 리스트로만 생각한다면, 데이터의 갯수와 순서는 상황에 따라 중요도가 달라진다. 그러나 필드의 모음으로 여긴다면, 원소의 갯수와 순서는 매우 중요해진다.
+```python
+>>> lax_coordinates = (33.9425, -118.408056)
+>>> city, year, pop, chg, area = ('Tokyo', 2003, 32450, 0.66, 8014) 
+>>> traveler_ids = [('USA', '31195855'), ('BRA', 'CE342567'),
+...     ('ESP', 'XDA205856')]
+>>> for passport in sorted(traveler_ids):
+...     print('%s/%s' % passport)
+...
+BRA/CE342567
+ESP/XDA205856
+USA/31195855
+>>> for country, _ in traveler_ids:    # (6)
+...     print(country)
+...
+USA
+BRA
+ESP
+```
+(6)을 언패킹이라고 하고, 두번째 아이템이 필요 없어서, '_'에 할당하였다. 
+튜플의 언패킹 매카니즘 덕분에 튜플을 레코드처럼 쓸 수 있다.
 
 ## Tuple unpacking
+
+
 
 ## Using * to grab excess items
 

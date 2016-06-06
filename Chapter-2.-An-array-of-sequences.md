@@ -172,19 +172,162 @@ BRA
 ESP
 ```
 (6)을 언패킹이라고 하고, 두번째 아이템이 필요 없어서, '_'에 할당하였다. 
-튜플의 언패킹 매카니즘 덕분에 튜플을 레코드처럼 쓸 수 있다.
+튜플의 언패킹 매카니즘 덕분에 튜플을 레코드처럼 쓸 수 있다. 다음 주제는 이 부분을 다룬다.
 
 ## Tuple unpacking
+앞선 예제에서 ('Tokyo', 2003, 32450, 0.66, 8014)를 각각 city, year, pop, chg, area에 한번에 할당하였다. 그리고 마지막 줄에서 `print`의 인자에 `%` 연산자를 사용하여 passport 튜플을 풀어 넣었다. 튜플 언패킹의 예제이다. 
 
+> 튜플 언패킹은 iterable한 객체면 모두 작동한다. 
 
+가장 흔한 튜플 언패킹의 형태는 병렬 할당이다. 다음 예제에서 볼 수 있듯, 튜플을 각 변수에 할당할 수 있다.
+
+```python
+>>> lax_coordinates = (33.9425, -118.408056)
+>>> latitude, longitude = lax_coordinates    # 튜플 언패킹
+>>> latitude
+33.9425
+>>> longitude
+-118.408056
+```
+
+튜플 언패킹은 임시 변수를 사용하지 않고, 스왑할 때 유용하다.
+
+```python
+>>> b, a = a, b
+```
+
+튜플 언패킹은 함수 호출시 전달인자 앞에 별표를 사용하여 전달할 때도 유용하다.
+
+```python
+>>> divmod(20, 8) 
+(2, 4) 
+>>> t = (20, 8) 
+>>> divmod(*t) 
+(2, 4)
+>>> quotient, remainder = divmod(*t) 
+>>> quotient, remainder
+(2, 4)
+```
+
+앞선 예제에선 튜플 언패킹의 또 다른 사용을 보여준다. 튜플 언패킹은 함수가 여러 변수를 한번에 리턴할 때 편리하게 받을 수 있게 한다. 다음 예제는 os.path.split()에 파일시스템 경로를 전달하면, 경로와 파일명으로 구성된 튜플을 리턴한다.
+
+```python
+>>> import os
+>>> _, filename = os.path.split('/home/luciano/.ssh/idrsa.pub') 
+>>> filename
+'idrsa.pub'
+```
+
+앞선 예제처럼, 튜플 언패킹에서 특별히 사용하지 않을 부분이 있으면 \_를 사용하면 된다. 특정 부분만 사용하고 싶은 경우 \*를 사용하는 방법도 있다.
 
 ## Using * to grab excess items
+파이썬3에선 변수 할당에도 \*args를 사용할 수 있다.
+```python
+>>> a, b, *rest = range(5) 
+>>> a, b, rest
+(0, 1, [2, 3, 4])
+>>> a, b, *rest = range(3) 
+>>> a, b, rest
+(0, 1, [2])
+>>> a, b, *rest = range(2) 
+>>> a, b, rest
+(0, 1, [])
+```
+
+\*는 어느 위치에서든 가능하지만 오직 한 곳에서만 사용할 수 있다. 
+```python
+>>> a, *body, c, d = range(5) 
+>>> a, body, c, d
+(0, [1, 2], 3, 4)
+>>> *head, b, c, d = range(5) 
+>>> head, b, c, d
+([0, 1], 2, 3, 4)
+```
+
 
 ## Nested tuple unpacking
+(a, b, (c, d))처럼 중첩 튜플도 언패킹된다.
+
+```python
+metro_areas = [ ('Tokyo','JP',36.933,(35.689722,139.691667)),   # (1)
+  ('Delhi NCR', 'IN', 21.935, (28.613889, 77.208889)), 
+  ('Mexico City', 'MX', 20.142, (19.433333, -99.133333)), 
+  ('New York-Newark', 'US', 20.104, (40.808611, -74.020386)), 
+  ('Sao Paulo', 'BR', 19.649, (-23.547778, -46.635833)),
+]
+
+print('{:15} | {:^9} | {:^9}'.format('', 'lat.', 'long.')) 
+fmt = '{:15} | {:9.4f} | {:9.4f}'
+for name, cc, pop, (latitude, longitude) in metro_areas:   # (2)
+  if longitude <= 0:   # (3)
+    print(fmt.format(name, latitude, longitude))
+```
+
+(1) 각 튜플은 4개의 필드로 구성되어 있고, 마지막 필드는 좌표를 나타내는 숫자 쌍이다.
+(2) 마지막 필드를 튜플에 할당하여, 좌표를 언패킹할 수 있다.
+(3) 경도가 음수인 경우만 출력하도록 하여, 서구의 도시만 출력하도록 제한한다.
+
+출력 결과는 다음과 같다.
+```
+                |   lat.    |   long.
+Mexico City     |   19.4333 |  -99.1333
+New York-Newark |   40.8086 |  -74.0204
+￼￼￼￼￼Sao Paulo       |  -23.5478 |  -46.6358
+```
+
+튜플은 매우 유용하다. 하지만 레코드로써 사용할 땐 몇가지 특징이 결여되어 있다. 필드에 이름이 지정된 형태가 필요하다. 그래서 `namedtuple`이 만들어졌다.
 
 ## Named tuples
+`collections.namedtuple` 함수는 필드 이름이 추가된 튜플의 서브클래스를 만들어주는 팩토리 함수이다. 챕터1의 첫번째 예제를 다시 떠올려보자.
+
+```python
+Card = collecionts.namedtuple('Card', ['rank', 'suit'])
+```
+
+다음 예제는 이름있는 튜플을 사용하는 예제이다.
+```python
+>>> from collections import namedtuple
+>>> City = namedtuple('City', 'name country population coordinates')   # (1)
+>>> tokyo = City('Tokyo', 'JP', 36.933, (35.689722, 139.691667))   # (2)
+>>> tokyo
+City(name='Tokyo', country='JP', population=36.933, coordinates=(35.689722, 139.691667)) 
+>>> tokyo.population   # (3)
+36.933
+>>> tokyo.coordinates
+(35.689722, 139.691667)
+>>> tokyo[1]
+'JP'
+```
+
+(1) 이름있는 튜플을 만들기 위해선 두 개의 파라미터가 필요하다. 클래스 이름과 필드 이름의 리스트이다. 필드 이름의 리스트는 문자열의 iterable 객체나 스페이스로 구분될 수 있는 하나의 문자열이면 된다.
+(2) 데이터는 순서를 잘 지켜서 생성자 인자로 넘겨야 한다.
+(3) 필드의 이름이나 순서로 접근할 수 있다.
+
+이름있는 튜플은 튜플을 상속받았기 때문에 튜플의 어트리뷰트를 가지고 있다. 다음 예제는 `_fields`와 `_make(iterable)`, `_asdict()`를 사용한다.
+
+```python
+>>> City._fields   # (1)
+('name', 'country', 'population', 'coordinates')
+>>> LatLong = namedtuple('LatLong', 'lat long')
+>>> delhi_data = ('Delhi NCR', 'IN', 21.935, LatLong(28.613889, 77.208889)) 
+>>> delhi = City._make(delhi_data)   # (2)
+>>> delhi._asdict()   # (3)
+OrderedDict([('name', 'Delhi NCR'), ('country', 'IN'), ('population', 21.935), ('coordinates', LatLong(lat=28.613889, long=77.208889))])
+>>> for key, value in delhi._asdict().items():
+...    print(key + ':', value)
+
+name: Delhi NCR
+country: IN
+population: 21.935
+coordinates: LatLong(lat=28.613889, long=77.208889)
+```
+
+(1) `_fields`는 클래스의 필드 이름을 담은 튜플이다.
+(2) `_make()`는 순회가능한 객체를 이름있는 튜플을 생성하는 함수이다.
+(3) `_asdict()`는 이름있는 튜플에서 `collections.OrderedDict`를 만들어 반환한다.
 
 ## Tuples as immutable lists
+튜플을 단순히 변경불가능한 리스트로 사용하려면, 실제로 리스트와 튜플이 얼마나 비슷한지 알아두면 좋다. 
 
 ## Slicing
 
@@ -227,5 +370,4 @@ ESP
 ## Further reading
 
 ## Soapbox
-
 

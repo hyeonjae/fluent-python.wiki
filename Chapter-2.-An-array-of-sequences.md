@@ -642,6 +642,41 @@ Online Python Tutor (http://www.pythontutor.com/)에서 왜 이런 결과가 나
 
 `list.sort` 메서드는 리스트를 인-플레이스로 정렬한다. 즉, 어떠한 복사본도 만들지 않는다. None을 반환하기 때문에, 대상 객체를 직접 바꾸고, 새 리스트를 생성하지 않는다는 것을 쉽게 예상할 수 있다. 이점이 파이썬 API의 중요한 규칙이다. 함수나 메서드가 한 객체를 인-플레이스로 변경시킨다면, 이러한 사실을 명확히 하기 위해 반드시 None을 리턴해야한다. 이런 특징은 `random.shuffle` 함수에서 볼 수 있다.
 
+> 인-플레이스 변경 함수는 None을 리턴하는 규칙이 단점이 되는 경우도 있다. 메서드 채이닝을 사용할 수 없다.
+
+반대로 빌트인 함수인 `sorted`는 새 리스트를 생성하여 반환한다. 이 함수의 인자로는 리스트 뿐만 아니라, 불변 시퀀스와 제너레이터(generators)를 포함하여 어떤 iterable 객체도 올 수 있다. 타입에 상관없이 iterable한 타입이기만 하면, 새 리스트 객체를 반환한다.  
+
+`list.sort`와 `sorted` 모두 두 개의 옵셔널, 키워드 인자를 받는다.
+
+reverse
+ - True면, 내림차순의 결과를 반환한다. 기본값은 False이다.
+
+key
+ - 하나의 인자를 갖는 함수이다. 정렬할 기준이 되는 키를 반환해야 한다. 만약 `key=str`이면 대소문자를 무시하고 정렬한다. `key=len`이면 문자열 길이 순으로 정렬한다. 기본값은 identity 함수이다.
+
+```python
+>>> fruits = ['grape', 'raspberry', 'apple', 'banana']
+
+>>> sorted(fruits)
+['apple', 'banana', 'grape', 'raspberry']
+>>> fruits
+['grape', 'raspberry', 'apple', 'banana']
+>>> sorted(fruits, reverse=True)
+['raspberry', 'grape', 'banana', 'apple']
+>>> sorted(fruits, key=len)
+['grape', 'apple', 'banana', 'raspberry']
+>>> sorted(fruits, key=len, reverse=True)
+['raspberry', 'banana', 'grape', 'apple']
+
+>>> fruits
+['grape', 'raspberry', 'apple', 'banana']
+>>> fruits.sort()
+>>> fruits
+['apple', 'banana', 'grape', 'raspberry']
+```
+
+정렬된 시퀀스에선 검색이 매우 효율적이다. 파이썬 표준 라이브러리에서 이진 검색 알고리즘이 `bisect` 모듈에 이미 구현되어 제공된다.
+
 ## Managing ordered sequences with bisect
 
 ## Searching with bisect

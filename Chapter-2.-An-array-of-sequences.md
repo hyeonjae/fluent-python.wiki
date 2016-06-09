@@ -591,7 +591,56 @@ for i in range(3):
 >>> t[2] += [50, 60]
 ```
 
+A. t becomes (1, 2, [30, 40, 50, 60]).
+B. TypeError is raised with the message 'tuple' object does not support item assignment.
+C. Neither.
+D. Both **A** and **B**
+
+**B**라고 확신했지만, 사실은 **D**이다. 다음은 파이썬 3.4에서의 실행 결과이다. (파이썬 2.7에서도 마찬가지이다.)
+
+```python
+>>> t = (1, 2, [30, 40])
+>>> t[2] += [50, 60]
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+>>> t
+(1, 2, [30, 40, 50, 60])
+```
+
+Online Python Tutor (http://www.pythontutor.com/)에서 왜 이런 결과가 나오는지 확인 해보자.
+
+`s[a] += b`의 파이썬 바이트코드를 보면 더 명확해진다.
+
+```python
+>>> import dis
+>>> dis.dis('s[a] += b')
+  1           0 LOAD_NAME                0 (s)
+              3 LOAD_NAME                1 (a)
+              6 DUP_TOP_TWO
+              7 BINARY_SUBSCR                      # (1)
+              8 LOAD_NAME                2 (b)
+             11 INPLACE_ADD                        # (2)
+             12 ROT_THREE
+             13 STORE_SUBSCR                       # (3)
+             14 LOAD_CONST               0 (None)
+             17 RETURN_VALUE
+```
+
+(1) s[a]의 값을 TOP(Top Of Stack)에 넣는다.
+(2) TOS += b 를 수행한다. TOS가 변경 가능한 객체면 성공한다.
+(3) s[a] = TOS 를 수행한다. s가 불변 객체면 실패한다.  
+
+앞의 예제는 15년 경력의 저자도 본적없는 매우 특이한 케이스이다. 여기서 다음 세 가지를 배울 수 있었다.
+
+ - 튜플에 변경 가능한 아이템을 담는 것은 좋지 않다.
+ - 증강 할당(Augmented assignment)는 단일 연산(atomic operation)이 아니다.
+ - 파이썬 바이트코드를 보는 것은 그리 어려운 일이 아니다. 파이썬 동작을 이해하는데 도움이 된다.
+
+
 ## list.sort and the sorted built-in function
+
+`list.sort` 메서드는 리스트를 인-플레이스로 정렬한다. 즉, 어떠한 복사본도 만들지 않는다. None을 반환하기 때문에, 대상 객체를 직접 바꾸고, 새 리스트를 생성하지 않는다는 것을 쉽게 예상할 수 있다. 이점이 파이썬 API의 중요한 규칙이다. 함수나 메서드가 한 객체를 인-플레이스로 변경시킨다면, 이러한 사실을 명확히 하기 위해 반드시 None을 리턴해야한다. 이런 특징은 `random.shuffle` 함수에서 볼 수 있다.
 
 ## Managing ordered sequences with bisect
 

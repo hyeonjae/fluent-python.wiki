@@ -679,11 +679,78 @@ key
 
 ## Managing ordered sequences with bisect
 
+`bisect` 모듈에는 `bisect` 함수와 `insort` 함수가 핵심이다. 
+
 ## Searching with bisect
+
+`bisect(haystack, needle)`는 haystack에서 needle를 이진 검색한다. haystack은 반드시 이미 정렬된 시퀀스여야 한다. 그리고 needle를 추가해도 haystack가 오름차순 상태가 유지되는 위치를 찾아준다. 오름차순이 유지되도록 needle를 추가하려면 `bisect(haystack, needle)`를 호출한 다음 `haystack.insert(index, needle)`를 호출해야하는데, `insort`를 사용하면 두 과정을 한번에 수행할 수 있고, 속도도 빠르다.
+
+```python
+import bisect
+import sys
+
+HAYSTACK = [1, 4, 5, 6, 8, 12, 15, 20, 21, 23, 23, 26, 29, 30]
+NEEDLES = [0, 1, 2, 5, 8, 10, 22, 23, 29, 30, 31]
+
+ROW_FMT = '{0:2d} @ {1:2d}    {2}{0:<2d}'
+
+def demo(bisect_fn):
+    for needle in reversed(NEEDLES):
+        position = bisect_fn(HAYSTACK, needle)
+        offset = position * ' |' 
+        print(ROW_FMT.format(needle, position, offset))
+
+if __name__ == '__main__':
+    if sys.argv[-1] == 'left':
+        bisect_fn = bisect.bisect_left 
+    else:
+        bisect_fn = bisect.bisect
+
+    print('DEMO:', bisect_fn.__name__)
+    print('haystack ->', ' '.join('%2d' % n for n in HAYSTACK)) 
+    demo(bisect_fn)
+```
+
+생략
+
+```python
+>>> def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):
+...     i = bisect.bisect(breakpoints, score)
+...     return grades[i] 
+...
+>>> [grade(score) for score in [33, 99, 77, 70, 89, 90, 100]] 
+['F', 'A', 'C', 'C', 'B', 'A', 'A']
+````
+
+생략
 
 ## Inserting with bisect.insort
 
+생략
+
+```python
+import bisect
+import random
+
+SIZE=7
+
+random.seed(1729)
+
+my_list = []
+for i in range(SIZE):
+    new_item = random.randrange(SIZE*2)
+    bisect.insort(my_list, new_item)
+    print('%2d ->' % new_item, my_list)
+```
+
+생략
+
+
 ## When a list is not the answer
+
+리스트 타입은 유연하고 사용하기도 쉽지만, 다른 대안이 더 좋은 경우도 있다. 1000만개의 부동소수점 값을 저장할 땐, array가 더 효율적이다. 상수 시간에 리스트의 끝부분에서 값을 넣고 뺄 땐, `deque`가 더 빠르다.
+
+> `item in my_collection`과 같은 포함 여부를 확인하는 코드가 많은 경우, 그리고 my\_collection에 매우 많은 숫자를 담은 경우는 `set`을 이용하면 좋다. 하지만 정렬된 상태는 아니다.
 
 ## Arrays
 

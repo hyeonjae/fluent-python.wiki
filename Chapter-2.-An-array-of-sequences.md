@@ -608,7 +608,7 @@ TypeError: 'tuple' object does not support item assignment
 (1, 2, [30, 40, 50, 60])
 ```
 
-Online Python Tutor (http://www.pythontutor.com/)에서 왜 이런 결과가 나오는지 확인 해보자.
+Online Python Tutor (http://www.pythontutor.com/) 에서 왜 이런 결과가 나오는지 확인 해보자.
 
 `s[a] += b`의 파이썬 바이트코드를 보면 더 명확해진다.
 

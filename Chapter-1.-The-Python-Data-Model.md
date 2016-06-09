@@ -122,7 +122,7 @@ Card(rank='2', suit='clubs')
 **\_\_getitem\_\_**를 구현했을 뿐인데, 덱 객체는 iterable하다.
 ```python
 >>> for card in deck: 
-... print(card)
+...     print(card)
 
 Card(rank='2', suit='spades')
 Card(rank='3', suit='spades')
@@ -133,7 +133,7 @@ Card(rank='4', suit='spades')
 iterable하므로, reverse도 가능하다.
 ```python
 >>> for card in reversed(deck):
-... print(card)
+...     print(card)
 
 Card(rank='A', suit='hearts')
 Card(rank='K', suit='hearts')
@@ -161,7 +161,7 @@ def spades_high(card):
 ```
 ```python
 >>> for card in sorted(deck, key=spades_high):
-... print(card)
+...     print(card)
 
 Card(rank='2', suit='clubs')
 Card(rank='2', suit='diamonds')

@@ -541,6 +541,20 @@ for i in range(3):
 
 ## Augmented assignment with sequences
 
+증강 할당 연산자(augmented assignment operators) `+=`와 `*=`는 첫번째 피연산자에 따라 매우 다르게 동작한다. `+=`와 `*=`는 원리가 비슷하므로, `+=`만 알아보겠다.  
+
+`__iadd__`("in-place addition") 메서드가 `+=`를 작동시킨다. `__iadd__`를 구현하지 않아도, 파이썬은 `__add__`를 대신 호출해준다. 다음과 같은 간단한 식을 살펴보자.
+```python
+>>> a+= b
+```
+만약 a에 `__iadd__`가 구현되어 있다면, `__iadd__`가 호출된다. 그리고 변경 가능한 시퀀스(list, bytearray, array.array 등)인 경우라면, a는 인-플레이스 변경된다. 하지만 `__iadd__`가 구현되어 있지 않다면, `a += b`는 `a = a + b`처럼 취급된다. `a + b` 식이 먼저 평가되고, 그 후 새 객체가 생성된다. 그리고 다시 a에 할당된다. 즉, a는 `__iadd__`의 사용여부에 따라 다른 객체로 대체될 수 있고, 아닐 수도 있다.  
+
+보통 변경 가능한 시퀀스의 경우 `__iadd__`를 구현하면 `+=`가 인-플레이스 연산되기 때문에 좋다. 불변 시퀀스의 경우 상관없다.  
+
+`*=`
+
+
+
 ## A += assignment puzzler
 
 ## list.sort and the sorted built-in function

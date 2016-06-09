@@ -5,6 +5,7 @@ string, list, byte sequence, array, XML 엘리먼트, 데이터베이스의 결�
 
 
 ## Overview of built-in sequences
+
 표준 라이브러리는 C언어로 구현된 다양한 시퀀스 타입을 제공한다.  
 컨테이너 시퀀스
  - list, tuple, collections.deque는 다른 타입의 아이템을 담을 수 있다.
@@ -31,6 +32,7 @@ string, list, byte sequence, array, XML 엘리먼트, 데이터베이스의 결�
 
 
 ## List comprehensions and readability
+
 list 내장이 얼마나 가독성이 좋은지 다음 예제를 살펴보자.
 ```python
 >>> symbols = '$¢£¥€¤'
@@ -56,6 +58,7 @@ for 루프는 많은 일을 하는대 사용된다. 순회하거나 아이템을
 
 
 ## Listcomps no longer leak their variables
+
 Python 2.x에는 리스트 내장과 관련해서 스코프에 문제가 있었다. 다음 코드를 살펴보자.
 ```python
 >>> x = 'my precious'
@@ -77,6 +80,7 @@ x의 값이 오염되었다. 이런 문제는 Python 3버전에선 발생하지 
 ```
 
 ## Listcomps versus map and filter
+
 listcomps만으로도 map, filter과 lambda 조합으로 할 수 있는 일을 모두 할 수 있다.
 ```python
 >>> symbols = '$¢£¥€¤'
@@ -88,6 +92,7 @@ listcomps만으로도 map, filter과 lambda 조합으로 할 수 있는 일을 �
 ```
 
 ## Cartesian products
+
 listcomps는 두 개 이상의 iterable의 카르테시안 곱에서 리스트를 생성한다. 결과 리스트의 길이는 입력한 iterable들의 길이의 곱과 같다.  
 다음 예제는 두 가지의 색상과 세 가지의 사이즈가 가능한 티셔츠의 리스트를 만들어내는 코드이다.
 ```python
@@ -121,6 +126,7 @@ self._cards = [Card(rank, suit) for suit in self.suits
 리스트 이외의 시퀀스 타입을 사용하려면 genexp를 사용해야 한다.
 
 ## Generator expressions
+
 튜플이나 어레이와 같은 다른 시퀀스 타입을 초기화하려면 listcomp로도 할 수 있지만, genexp를 이용하면 메모리를 절약할 수 있다. 전체 리스트를 만들지 않고 iterator 프로토콜을 이용하여 원소를 하나씩 넘겨주기 때문이다.  
 genexp도 listcomp와 문법은 같다. 차이점은 각괄호 대신 둥근괄호를 이용한다는 점이다.
 ```python
@@ -152,6 +158,7 @@ white L
 튜플을 보통 "변경 불가능한 리스트"로 소개한다. 변경 불가능 리스트로 사용할 수도 있지만, 필드에 이름이 없는 레코드로도 사용할 수 있다.
 
 ## Tuples as records
+
 튜플을 단순히 변경 불가능한 리스트로만 생각한다면, 데이터의 갯수와 순서는 상황에 따라 중요도가 달라진다. 그러나 필드의 모음으로 여긴다면, 원소의 갯수와 순서는 매우 중요해진다.
 ```python
 >>> lax_coordinates = (33.9425, -118.408056)
@@ -175,6 +182,7 @@ ESP
 튜플의 언패킹 매카니즘 덕분에 튜플을 레코드처럼 쓸 수 있다. 다음 주제는 이 부분을 다룬다.
 
 ## Tuple unpacking
+
 앞선 예제에서 ('Tokyo', 2003, 32450, 0.66, 8014)를 각각 city, year, pop, chg, area에 한번에 할당하였다. 그리고 마지막 줄에서 `print`의 인자에 `%` 연산자를 사용하여 passport 튜플을 풀어 넣었다. 튜플 언패킹의 예제이다. 
 
 > 튜플 언패킹은 iterable한 객체면 모두 작동한다. 
@@ -221,6 +229,7 @@ ESP
 앞선 예제처럼, 튜플 언패킹에서 특별히 사용하지 않을 부분이 있으면 \_를 사용하면 된다. 특정 부분만 사용하고 싶은 경우 \*를 사용하는 방법도 있다.
 
 ## Using * to grab excess items
+
 파이썬3에선 변수 할당에도 \*args를 사용할 수 있다.
 ```python
 >>> a, b, *rest = range(5) 
@@ -246,6 +255,7 @@ ESP
 
 
 ## Nested tuple unpacking
+
 (a, b, (c, d))처럼 중첩 튜플도 언패킹된다.
 
 ```python
@@ -327,12 +337,15 @@ coordinates: LatLong(lat=28.613889, long=77.208889)
 (3) `_asdict()`는 이름있는 튜플에서 `collections.OrderedDict`를 만들어 반환한다.
 
 ## Tuples as immutable lists
+
 튜플을 단순히 변경불가능한 리스트로 사용하려면, 실제로 리스트와 튜플이 얼마나 비슷한지 알아두면 좋다. 
 
 ## Slicing
+
 리스트, 튜플, 문자열 그리고 기타 시퀀스 타입은 모두 슬라이승 연산을 제공한다. 그리고 이 연산은 생각보다 강력하다. 이번 장에선 슬라이싱의 응용을 알아본다. 사용자 정의는 10장에서 자세히 다룬다.
 
 ## Why slices and range exclude the last item
+
 파이썬이나 C 언어 그리고 기타 많은 언어에서 0부터 시작하는 인덱스 구조를 가지고 있는데, 파이썬은 슬라이싱과 range에서 마지막 요소를 제외하는 컨벤션이 이와 잘 어울린다. 이런 특징은 다음과 같은 이점이 있다.
 
  - stop 포지션이 길이를 나타낸다. `range(3)`과 `my_list[:3]` 모두 3개의 아이템을 만들어 낸다.
@@ -351,16 +364,137 @@ coordinates: LatLong(lat=28.613889, long=77.208889)
 [40, 50, 60]
 ```
 
+위와 같은 컨벤션이 나오게 된 이유는 [Dijkstra의 글](https://www.cs.utexas.edu/users/EWD/transcriptions/EWD08xx/EWD831.html)를 참고하라.
 
 ## Slice objects
 
+`s[a:b:c]`에서 c는 stride 또는 step으로 부르는데, item을 건너뛰며 값을 슬라이싱하는 역할을 한다. 음수가 되면 슬라이싱을 역순으로 할 수 있다. 
+
+```python
+>>> s = 'bicycle'
+>>> s[::3]
+'bye'
+>>> s[::-1]
+'elcycib'
+>>> s[::-2]
+'eccb'
+```
+
+1장의 예제에서 카드 덱에서 에이스 카드만 뽑아내기 위해 `deck[12::13]`을 이용하였다.
+
+```python
+>>> deck[12::13]
+[Card(rank='A', suit='spades'), Card(rank='A', suit='diamonds'), Card(rank='A', suit='clubs'), Card(rank='A', suit='hearts')]
+```
+
+`a:b:c`와 같은 표현은 `[ ]` 괄호 안에서만 가능한 표현 방법이다. `slice(a, b, c)`가 대응하는 메서드 호출 방식이다. `seq[start:stop:step]`는 `seq.__gettiem__(slice(start, stop, step))`가 호출된다. 시퀀스 타입을 직접 구현하지 않더라도, 슬라이스 객체를 잘 알아두면 좋다. 
+
+다음과 같은 파일을 파싱해야 한다면, 보통은 매번 슬라이스하는 코드로 가득할 것이다. 하지만 슬라이스에 이름을 부여할 수 있다. 이렇게 하면 다음 예제의 마지막 부분의 for-loop가 가독성이 좋아진다.
+```python
+>>> invoice = """
+... 0.....6.................................40........52...55........
+... 1909  Pimoroni PiBrella                     $17.50    3    $52.50
+... 1489  6mm Tactile Switch x20                 $4.95    2     $9.90
+... 1510  Panavise Jr. - PV-201                 $28.00    1    $28.00
+... 1601  PiTFT Mini Kit 320x240                $34.95    1    $34.95
+... """
+>>> SKU = slice(0, 6)
+>>> DESCRIPTION = slice(6, 40)
+>>> UNIT_PRICE = slice(40, 52)
+>>> QUANTITY = slice(52, 55)
+>>> ITEM_TOTAL = slice(55, None)
+>>> line_items = invoice.split('\n')[2:] 
+>>> for item in line_items:
+...     print(item[UNIT_PRICE], item[DESCRIPTION])
+... 
+  $17.50   Pimoroni PiBrella
+   $4.95   6mm Tactile Switch x20
+  $28.00   Panavise Jr. - PV-201
+  $34.95   PiTFT Mini Kit 320x240
+```
+
 ## Multi-dimensional slicing and ellipsis
+
+`[ ]` 연산자는 복수의 인덱스나 콤마로 구분된 슬라이스를 취할 수 있다. NumPy 패키지에선 numpy.ndarray를 통해 `a[i, j]`나 이차원 형태의 `a[m:n, k:l]`를 사용할 수 있다.  
+`[ ]` 연산자는 `a[i, j]`를 튜플처럼 인식하여 `__getitem__`과 `__setitem__` 메서드는 사용한다. 즉, `a[i, j]`는 `a.__getitem__((i, j))`를 호출하는 것과 같다.  
+
+`...`은 파이썬 파서에서 하나의 토큰으로 인식된다. `Ellipsis` 객체의 다른 표현 방법이며, 이는 `ellipsis` 클래스의 한 인스턴스이다. `f(a, ..., z)`나 `a[i:...]`처럼 함수의 전달인자나 슬라이스에서 다차원 슬라이싱 배열의 의미로 사용할 수 있다. 예를들면, x가 4차원 배열일 때, `x[i, ...]`는 `x[i, :, :, :]`를 의미한다.  
+
+`Ellipsis`나 다차원 인덱스, 슬라이스 문법은 NumPy를 제외하곤 거의 쓰이는 곳이 없다.  
+
+슬라이싱은 시퀀스에서 일부를 뽑아낼 때 유용할 뿐만 아니라, 변경 가능한 시퀀스 객체를 인-플레이스로 수정할 때도 가능하다.
+
 
 ## Assigning to slices
 
+```python
+>>> l = list(range(10))
+>>> l
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] 
+>>> l[2:5] = [20, 30]
+>>> l
+[0, 1, 20, 30, 5, 6, 7, 8, 9]
+>>> del l[5:7]
+>>> l
+[0, 1, 20, 30, 5, 8, 9]
+>>> l[3::2] = [11, 22]
+>>> l
+[0, 1, 20, 11, 5, 22, 9]
+>>> l[2:5] = 100   # (1)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module> 
+TypeError: can only assign an iterable 
+>>> l[2:5] = [100]
+>>> l
+[0, 1, 100, 22, 9]
+```
+
+(1) 할당할 대상이 슬라이스일때, 우변은  하나짜리 객체여도, 반드시 iterable 객체여야 한다.
+
 ## Using + and * with sequences
 
+보통 파이썬 프로그래머들은 시퀀스 타입은 `+` 연산자와 `*` 연산자가 지원될 것이라고 기대한다. `+` 연산자의 두 피연산자는 같은 시퀀스 타입이어야 하고, 두 피연산자 모두 수정되지 않으며, 결과물은 같은 시퀀스 타입의 새 객체여야 한다.  
+
+시퀀스를 여러벌 이어 붙이기 위해선 정수를 곱하면 된다. 역시 새 시퀀스 객체가 생성되어야 한다.
+
+```python
+>>> L = [1, 2, 3]
+>>> L * 5
+[1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]
+>>> 5 * 'abcd'
+'abcdabcdabcdabcdabcd'
+```
+
+`+`, `*` 모두 결과값으로 새 객체가 생성되고, 피연산자를 변경하지 않는다.
+
+> `a * n`에서 a가 시퀀스 타입이고, 변경 가능한 객체를 가지고 있을 땐, 조심해야 한다. 뜻밖의 동작을 하기 때문이다. 다음 예제를 보자.
+```python
+>>> a = [[]] * 3
+>>> a
+[[], [], []]
+>>> a[0].append('hello')   # (1)
+>>> a
+[['hello'], ['hello'], ['hello']]
+```
+
+(1) 예상과 달리, a 안의 리스트는 모두 같은 레퍼런스 객체이다.
+
 ## Building lists of lists
+
+중첩 리스트를 초기화할 때, 가장 좋은 방법은 리스트 내장(list comprehension)을 사용하는 것이다. 다음 예제를 살펴보자.
+
+```python
+>>> board = [['_'] * 3 for i in range(3)]   # (1)
+>>> board
+[['_', '_', '_'], ['_', '_', '_'], ['_', '_', '_']] 
+>>> board[1][2] = 'X'   # (2)
+>>> board
+[['_', '_', '_'], ['_', '_', 'X'], ['_', '_', '_']]
+```
+
+(1) 3개의 리스트를 갖는 하나의 리스트를 만든다. 각각의 리스트는 3개의 아이템을 갖는다.
+(2) 가로 1, 세로 2인 지점에 X표시를 하고, 그 결과를 확인해본다.
+
 
 ## Augmented assignment with sequences
 

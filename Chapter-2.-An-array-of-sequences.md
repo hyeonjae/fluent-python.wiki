@@ -592,10 +592,10 @@ for i in range(3):
 >>> t[2] += [50, 60]
 ```
 
-A. t becomes (1, 2, [30, 40, 50, 60]).
-B. TypeError is raised with the message 'tuple' object does not support item assignment.
-C. Neither.
-D. Both **A** and **B**
+A. t becomes (1, 2, [30, 40, 50, 60]).  
+B. TypeError is raised with the message 'tuple' object does not support item assignment.  
+C. Neither.  
+D. Both **A** and **B**  
 
 **B**라고 확신했지만, 사실은 **D**이다. 다음은 파이썬 3.4에서의 실행 결과이다. (파이썬 2.7에서도 마찬가지이다.)
 

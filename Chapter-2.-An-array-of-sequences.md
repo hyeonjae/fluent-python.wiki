@@ -292,7 +292,7 @@ New York-Newark |   40.8086 |  -74.0204
 `collections.namedtuple` 함수는 필드 이름이 추가된 튜플의 서브클래스를 만들어주는 팩토리 함수이다. 챕터1의 첫번째 예제를 다시 떠올려보자.
 
 ```python
-Card = collecionts.namedtuple('Card', ['rank', 'suit'])
+Card = collections.namedtuple('Card', ['rank', 'suit'])
 ```
 
 다음 예제는 이름있는 튜플을 사용하는 예제이다.

@@ -388,7 +388,7 @@ coordinates: LatLong(lat=28.613889, long=77.208889)
 [Card(rank='A', suit='spades'), Card(rank='A', suit='diamonds'), Card(rank='A', suit='clubs'), Card(rank='A', suit='hearts')]
 ```
 
-`a:b:c`와 같은 표현은 `[ ]` 괄호 안에서만 가능한 표현 방법이다. `slice(a, b, c)`가 대응하는 메서드 호출 방식이다. `seq[start:stop:step]`는 `seq.__gettiem__(slice(start, stop, step))`가 호출된다. 시퀀스 타입을 직접 구현하지 않더라도, 슬라이스 객체를 잘 알아두면 좋다. 
+`a:b:c`와 같은 표현은 `[ ]` 괄호 안에서만 가능한 표현 방법이다. `slice(a, b, c)`가 대응하는 메서드 호출 방식이다. `seq[start:stop:step]`는 `seq.__getitem__(slice(start, stop, step))`가 호출된다. 시퀀스 타입을 직접 구현하지 않더라도, 슬라이스 객체를 잘 알아두면 좋다. 
 
 다음과 같은 파일을 파싱해야 한다면, 보통은 매번 슬라이스하는 코드로 가득할 것이다. 하지만 슬라이스에 이름을 부여할 수 있다. 이렇게 하면 다음 예제의 마지막 부분의 for-loop가 가독성이 좋아진다.
 ```python
